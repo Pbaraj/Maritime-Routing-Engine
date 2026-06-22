@@ -1,0 +1,21 @@
+# Python bytecode and cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Streamlit specific overrides and history
+.streamlit/
+pages/
+
+# Anaconda / Virtual Environment data
+.ipynb_checkpoints/
+.conda/
+env/
+venv/
+ENV/
+
+# System specific files
+.DS_Store
+Thumbs.db
