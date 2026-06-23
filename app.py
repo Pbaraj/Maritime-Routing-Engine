@@ -1,73 +1,64 @@
 import streamlit as st
 import pandas as pd
 
-# Premium global dashboard setup
-st.set_page_config(page_title="EuroFreight Worldwide RoRo Engine", page_icon="🌍", layout="wide")
+# Global setup
+st.set_page_config(page_title="EuroFreight Global RoRo Network", page_icon="🌍", layout="wide")
 
-st.title("🚢 EuroFreight Global Macro RoRo Network")
-st.markdown("### Intercontinental Pure RoRo & PCTC Directory (Strict Vehicle/Heavy Machinery Framework)")
+st.title("🚢 EuroFreight Worldwide RoRo Logistics Engine")
+st.markdown("### 100% Pure Roll-on/Roll-off & PCTC Directory (Vehicles, Equipment, & Wheeled Cargo Only)")
 st.markdown("---")
 
-# Comprehensive Intercontinental Data Matrix
+# Comprehensive Multi-Vehicle Global Database Matrix
 @st.cache_data
-def load_worldwide_roro_data():
+def load_comprehensive_roro_data():
     return pd.DataFrame([
-        # --- EUROPE TO MIDDLE EAST & INDIA ---
-        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Linea Messina", "Service Type": "Weekly Liner", "Transit Time": "7–9 Days", "Local Port Agent": "Neptune International", "Booking Desk": "gen-mgt@neptune-si.eu"},
-        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Jeddah (Saudi Arabia)", "Vessel Operator": "Höegh Autoliners", "Service Type": "Deep-Sea PCTC", "Transit Time": "9–11 Days", "Local Port Agent": "Centralog Koper", "Booking Desk": "mg.sikop@centralog.com"},
-        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Jebel Ali (Dubai, UAE)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Global Trade Loop", "Transit Time": "22–24 Days", "Local Port Agent": "WW Ocean Belgium", "Booking Desk": "belgium.bookings@2wglobal.com"},
-        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Mumbai/Chennai (India)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Eastbound PCTC Loop", "Transit Time": "28–32 Days", "Local Port Agent": "Höegh Bremen", "Booking Desk": "bremen@hoegh.com"},
-        {"Origin Port": "Genoa (Italy)", "Destination Port": "Jebel Ali (Dubai, UAE)", "Vessel Operator": "Linea Messina", "Service Type": "Direct Express Liner", "Transit Time": "12–14 Days", "Local Port Agent": "Messina HQ", "Booking Desk": "info@messinaline.it"},
-
-        # --- EUROPE TO NORTH AMERICA ---
-        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Baltimore (USA)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Transatlantic RoRo", "Transit Time": "10–12 Days", "Local Port Agent": "WW Ocean Germany", "Booking Desk": "germany.bookings@2wglobal.com"},
-        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "New York (USA)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Transatlantic Express", "Transit Time": "9–11 Days", "Local Port Agent": "WW Ocean Belgium", "Booking Desk": "belgium.bookings@2wglobal.com"},
-        {"Origin Port": "Southampton (United Kingdom)", "Destination Port": "Brunswick/Jacksonville (USA)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Atlantic Westbound Loop", "Transit Time": "12–14 Days", "Local Port Agent": "Höegh UK", "Booking Desk": "uk@hoegh.com"},
-        {"Origin Port": "Valencia (Spain)", "Destination Port": "Veracruz (Mexico)", "Vessel Operator": "Grimaldi Group", "Service Type": "Euro-Med-Am RoRo Loop", "Transit Time": "16–18 Days", "Local Port Agent": "Grimaldi España", "Booking Desk": "es.booking@grimaldi.napoli.it"},
-
-        # --- EUROPE TO WEST AFRICA & NORTH AFRICA ---
-        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Lagos (Tincan/Lekki, Nigeria)", "Vessel Operator": "Sallaum Lines", "Service Type": "Direct Africa Liner", "Transit Time": "14–16 Days", "Local Port Agent": "Sallaum Belgium", "Booking Desk": "antwerp@sallaumlines.com"},
-        {"Origin Port": "Rotterdam (Netherlands)", "Destination Port": "Dakar (Senegal)", "Vessel Operator": "Grimaldi Lines", "Service Type": "Euro-West Africa Service", "Transit Time": "10–12 Days", "Local Port Agent": "Grimaldi Rotterdam", "Booking Desk": "info@grimaldi.nl"},
-        {"Origin Port": "Genoa (Italy)", "Destination Port": "Alexandria (Egypt)", "Vessel Operator": "Grimaldi Lines", "Service Type": "Euro-Med Short Sea", "Transit Time": "4–5 Days", "Local Port Agent": "Grimaldi Milano", "Booking Desk": "booking@grimaldi.napoli.it"},
-        {"Origin Port": "Barcelona (Spain)", "Destination Port": "Tangier Med (Morocco)", "Vessel Operator": "Suardiaz RoRo Lines", "Service Type": "Daily Shuttle", "Transit Time": "1 Day", "Local Port Agent": "Suardiaz Spain", "Booking Desk": "barcelona@suardiaz.com"},
-
-        # --- EUROPE TO ASIA & OCEANIA ---
-        {"Origin Port": "Zeebrugge (Belgium)", "Destination Port": "Singapore Hub", "Vessel Operator": "EUKOR Car Carriers", "Service Type": "Eurasia PCTC", "Transit Time": "26–30 Days", "Local Port Agent": "EUKOR Belgium", "Booking Desk": "zeebrugge@eukor.com"},
-        {"Origin Port": "Rotterdam (Netherlands)", "Destination Port": "Yokohama/Kobe (Japan)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Global Horizon Loop", "Transit Time": "38–42 Days", "Local Port Agent": "WW Ocean Netherlands", "Booking Desk": "nl.bookings@2wglobal.com"},
-        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Melbourne/Sydney (Australia)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Oceania Express PCTC", "Transit Time": "42–46 Days", "Local Port Agent": "Höegh Bremen", "Booking Desk": "bremen@hoegh.com"}
+        # --- MEDHAT'S REQUESTED PACIFIC/OCEANIA NETWORK ---
+        {"Origin Port": "Kuala Lumpur / Port Klang (Malaysia)", "Destination Port": "Melbourne / Sydney (Australia)", "Vessel Operator": "Wallenius Wilhelmsen", "Eligible Cargo": "Bicycles, Motorbikes, Cars, Trucks", "Service Type": "Oceanic PCTC Liner", "Transit Time": "14–16 Days", "Local Port Agent": "WW Ocean Malaysia", "Booking Desk": "kl.bookings@2wglobal.com"},
+        {"Origin Port": "Kuala Lumpur / Port Klang (Malaysia)", "Destination Port": "Brisbane / Fremantle (Australia)", "Vessel Operator": "“K” Line Car Carriers", "Eligible Cargo": "Cars, Buses, Drivable Heavy Machinery", "Service Type": "Asia-Aus Express Loop", "Transit Time": "12–15 Days", "Local Port Agent": "K-Line Klang", "Booking Desk": "roro.ops@my.kline.com"},
+        
+        # --- EUROPE TO MIDDLE EAST & AFRICA (Core Logistics) ---
+        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Linea Messina", "Eligible Cargo": "Heavy Trucks, Trailers, Wheeled Equipment", "Service Type": "Weekly Mediterranean Liner", "Transit Time": "7–9 Days", "Local Port Agent": "Neptune International", "Booking Desk": "gen-mgt@neptune-si.eu"},
+        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Jeddah (Saudi Arabia)", "Vessel Operator": "Höegh Autoliners", "Eligible Cargo": "Cars, Commercial Vans, Construction Machinery", "Service Type": "Deep-Sea PCTC", "Transit Time": "9–11 Days", "Local Port Agent": "Centralog Koper", "Booking Desk": "mg.sikop@centralog.com"},
+        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Jebel Ali (Dubai, UAE)", "Vessel Operator": "Wallenius Wilhelmsen", "Eligible Cargo": "Trams, Rail Cars, Plant Machinery, Cars", "Service Type": "Global Trade Loop", "Transit Time": "22–24 Days", "Local Port Agent": "WW Ocean Belgium", "Booking Desk": "belgium.bookings@2wglobal.com"},
+        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Lagos (Nigeria)", "Vessel Operator": "Sallaum Lines", "Eligible Cargo": "Buses, Trucks, Used Vehicles, Project Cargo", "Service Type": "Direct West Africa Liner", "Transit Time": "14–16 Days", "Local Port Agent": "Sallaum Belgium", "Booking Desk": "antwerp@sallaumlines.com"},
+        
+        # --- TRANSATLANTIC LOGISTICS GATEWAYS ---
+        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Baltimore / New York (USA)", "Vessel Operator": "Wallenius Wilhelmsen", "Eligible Cargo": "Agricultural Tractors, PCTC Vehicles", "Service Type": "Transatlantic RoRo Loop", "Transit Time": "10–12 Days", "Local Port Agent": "WW Ocean Germany", "Booking Desk": "germany.bookings@2wglobal.com"},
+        {"Origin Port": "Southampton (United Kingdom)", "Destination Port": "Brunswick (USA)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Atlantic Westbound Trade", "Eligible Cargo": "Cars, SUVs, Travel Trailers", "Transit Time": "12–14 Days", "Local Port Agent": "Höegh UK", "Booking Desk": "uk@hoegh.com"},
+        {"Origin Port": "Genoa (Italy)", "Destination Port": "Alexandria (Egypt)", "Vessel Operator": "Grimaldi Lines", "Eligible Cargo": "Commercial Fleets, Trailers, Rolling Chassis", "Service Type": "Euro-Med Short Sea", "Transit Time": "4–5 Days", "Local Port Agent": "Grimaldi Milano", "Booking Desk": "booking@grimaldi.napoli.it"}
     ])
 
-df = load_worldwide_roro_data()
+df = load_comprehensive_roro_data()
 
 # Navigation panel setup
-st.sidebar.header("🌍 Worldwide Routing Filters")
+st.sidebar.header("🌍 Global Navigation Network")
 
-origins = ["All European RoRo Ports"] + sorted(list(df["Origin Port"].unique()))
+origins = ["All European & Asian Hubs"] + sorted(list(df["Origin Port"].unique()))
 destinations = ["All Global Destinations"] + sorted(list(df["Destination Port"].unique()))
 
-selected_origin = st.sidebar.selectbox("Select European Port", origins, index=0)
-selected_dest = st.sidebar.selectbox("Select Global Destination", destinations, index=0)
+selected_origin = st.sidebar.selectbox("Select Origin Port", origins, index=0)
+selected_dest = st.sidebar.selectbox("Select Destination Port", destinations, index=0)
 
-# Apply filters conditional logic
+# Filter execution
 filtered_df = df.copy()
 
-if selected_origin != "All European RoRo Ports":
+if selected_origin != "All European & Asian Hubs":
     filtered_df = filtered_df[filtered_df["Origin Port"] == selected_origin]
 
 if selected_dest != "All Global Destinations":
     filtered_df = filtered_df[filtered_df["Destination Port"] == selected_dest]
 
-# Header Title UI handling
-if selected_origin == "All European RoRo Ports" and selected_dest == "All Global Destinations":
-    st.subheader("📋 Showing Complete Intercontinental Pure RoRo Master Matrix")
+# UI Headline State
+if selected_origin == "All European & Asian Hubs" and selected_dest == "All Global Destinations":
+    st.subheader("📋 Master Directory: All Active Global Pure RoRo Network Slots")
 else:
-    st.subheader(f"🔍 Route Discovered: {selected_origin} ➔ {selected_dest}")
+    st.subheader(f"🔍 Route Query Found: {selected_origin} ➔ {selected_dest}")
 
-# Display Interactive Output DataFrame
+# Display Output Interactive Dataframe
 if not filtered_df.empty:
     st.dataframe(filtered_df, use_container_width=True, hide_index=True)
 else:
-    st.warning("⚠️ No direct pure RoRo pairing active in the local matrix database. Try selecting 'All European RoRo Ports' to explore alternate hubs.")
+    st.warning("⚠️ No specific pure RoRo match is mapped in this framework's layout. Switch filters back to examine global coverage pipelines.")
 
 st.markdown("---")
-st.caption("Operational Rule: 100% Pure RoRo/PCTC Framework Isolated | Server State: Cloud Live ($0 Sandbox Costs)")
+st.caption("Compliance Note: 100% Enclosed Pure Car/Truck Carrier (PCTC) Network Engine. Zero container lines mapped. Operational Cost: $0.")
