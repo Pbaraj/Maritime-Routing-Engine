@@ -1,96 +1,69 @@
 import streamlit as st
 import pandas as pd
 
-# 1. Page Configuration
-st.set_page_config(page_title="EuroFreight RoRo Route Finder", page_icon="🚢", layout="wide")
+# Page setup for a premium, clean look
+st.set_page_config(page_title="EuroFreight RoRo Routing Engine", page_icon="🚢", layout="wide")
 
-st.title("🚢 EuroFreight Global RoRo Route Finder")
-st.markdown("### Production-Ready Internal Routing & Logistics Tool")
-st.write("Instant verification of direct shipping lines handling heavy rolling cargo (Trucks/High & Heavy) from Europe.")
-
+st.title("🚢 EuroFreight Global RoRo Routing Engine")
+st.markdown("### Internal Logistics & Pure RoRo/PCTC Directory")
 st.markdown("---")
 
-# 2. Database Definition (Port Authority & Carrier Data)
+# Comprehensive RoRo-only database matrix
 @st.cache_data
-def load_route_data():
-    routes = [
-        # Koper Routes
-        {"Origin": "Koper (Slovenia)", "Destination": "Aqaba (Jordan)", "Carrier": "Grimaldi Line", "Frequency": "Weekly Short-Sea", "Transit Time": "7-9 Days", "Agent": "T.P.G. AGENT d.o.o.", "Contact": "+386 5 66 38 400 / info@tpg.si"},
-        {"Origin": "Koper (Slovenia)", "Destination": "Aqaba (Jordan)", "Carrier": "Höegh Autoliners", "Frequency": "Deep Sea (1-3 Monthly)", "Transit Time": "10-12 Days", "Agent": "Centralog Koper", "Contact": "+386 5 664 1600 / koper@centralog.com"},
-        {"Origin": "Koper (Slovenia)", "Destination": "Jeddah (Saudi Arabia)", "Carrier": "Hyundai Glovis", "Frequency": "Regular Liner", "Transit Time": "11 Days", "Agent": "Interagent Koper", "Contact": "+386 5 66 41 609"},
-        {"Origin": "Koper (Slovenia)", "Destination": "Jebel Ali (UAE)", "Carrier": "Höegh Autoliners", "Frequency": "1-2 Monthly", "Transit Time": "18 Days", "Agent": "Centralog Koper", "Contact": "+386 5 664 1600"},
+def load_roro_data():
+    return pd.DataFrame([
+        # Koper Core Routes
+        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Linea Messina", "Service Type": "Weekly Liner", "Transit Time": "7–9 Days", "Local Port Agent": "Neptune International", "Booking Desk": "gen-mgt@neptune-si.eu | +386 31 639 661"},
+        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Höegh Autoliners", "Service Type": "Deep-Sea PCTC", "Transit Time": "10–12 Days", "Local Port Agent": "Centralog Koper", "Booking Desk": "mg.sikop@centralog.com | +386 5 61 06 000"},
+        {"Origin Port": "Koper (Slovenia)", "Destination Port": "Jeddah (Saudi Arabia)", "Vessel Operator": "Linea Messina", "Service Type": "Bi-Weekly Liner", "Transit Time": "9–11 Days", "Local Port Agent": "Neptune International", "Booking Desk": "gen-mgt@neptune-si.eu"},
         
-        # Antwerp/Zeebrugge Routes
-        {"Origin": "Antwerp-Bruges (Belgium)", "Destination": "Aqaba (Jordan)", "Carrier": "Grimaldi Lines / ACL", "Frequency": "Monthly Connection", "Transit Time": "34 Days", "Agent": "Grimaldi Belgium", "Contact": "+32 3 545 94 11"},
-        {"Origin": "Antwerp-Bruges (Belgium)", "Destination": "Jeddah (Saudi Arabia)", "Carrier": "Wallenius Wilhelmsen", "Frequency": "Bi-Weekly", "Transit Time": "22 Days", "Agent": "WW Ocean Belgium", "Contact": "+32 3 444 90 00"},
-        {"Origin": "Antwerp-Bruges (Belgium)", "Destination": "Jebel Ali (UAE)", "Carrier": "Höegh Autoliners", "Frequency": "Bi-Weekly", "Transit Time": "26 Days", "Agent": "Höegh Belgium", "Contact": "+32 3 400 55 00"},
+        # Antwerp-Bruges Core Routes
+        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Grimaldi Lines", "Service Type": "Fixed RoRo Schedule", "Transit Time": "12–14 Days", "Local Port Agent": "Grimaldi Belgium", "Booking Desk": "info@grimaldi.be | +32 3 545 94 11"},
+        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Jeddah (Saudi Arabia)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Regular PCTC Loop", "Transit Time": "14–16 Days", "Local Port Agent": "Höegh Antwerp", "Booking Desk": "antwerp@hoegh.com"},
+        {"Origin Port": "Antwerp-Bruges (Belgium)", "Destination Port": "Alexandria (Egypt)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Regular RoRo", "Transit Time": "10–12 Days", "Local Port Agent": "WW Ocean Belgium", "Booking Desk": "belgium.bookings@2wglobal.com"},
         
-        # Bremerhaven Routes
-        {"Origin": "Bremerhaven (Germany)", "Destination": "Aqaba (Jordan)", "Carrier": "Höegh Autoliners", "Frequency": "Monthly Line", "Transit Time": "31 Days", "Agent": "Höegh Autoliners GmbH", "Contact": "+49 421 17600"},
-        {"Origin": "Bremerhaven (Germany)", "Destination": "Jebel Ali (UAE)", "Carrier": "Wallenius Wilhelmsen", "Frequency": "Weekly", "Transit Time": "24 Days", "Agent": "WW Ocean Germany", "Contact": "+49 421 30930"},
-    ]
-    return pd.DataFrame(routes)
+        # Bremerhaven Core Routes
+        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Wallenius Wilhelmsen", "Service Type": "Monthly RoRo Loop", "Transit Time": "15–17 Days", "Local Port Agent": "WW Ocean Germany", "Booking Desk": "germany.bookings@2wglobal.com"},
+        {"Origin Port": "Bremerhaven (Germany)", "Destination Port": "Jeddah (Saudi Arabia)", "Vessel Operator": "Hoegh Autoliners", "Service Type": "Regular PCTC Loop", "Transit Time": "16–18 Days", "Local Port Agent": "Höegh Bremen", "Booking Desk": "bremen@hoegh.com"},
+        
+        # Genoa Core Routes
+        {"Origin Port": "Genoa (Italy)", "Destination Port": "Aqaba (Jordan)", "Vessel Operator": "Linea Messina", "Service Type": "Direct Weekly Liner", "Transit Time": "5–6 Days", "Local Port Agent": "Messina Group HQ", "Booking Desk": "info@messinaline.it | +39 010 53961"},
+        {"Origin Port": "Genoa (Italy)", "Destination Port": "Port Said (Egypt)", "Vessel Operator": "Grimaldi Lines", "Service Type": "Euro-Med Service", "Transit Time": "4–5 Days", "Local Port Agent": "Grimaldi Milano", "Booking Desk": "booking@grimaldi.napoli.it"}
+    ])
 
-df = load_route_data()
+df = load_roro_data()
 
-# 3. Sidebar Filtering UI
-st.sidebar.header("📍 Route Search Filters")
-origin_list = sorted(df["Origin"].unique())
-dest_list = sorted(df["Destination"].unique())
+# Sidebar Interactive Controls
+st.sidebar.header("Navigation Filters")
 
-selected_origin = st.sidebar.selectbox("Select European Origin Port", ["All Ports"] + origin_list)
-selected_dest = st.sidebar.selectbox("Select Destination Port Abroad", ["All Destinations"] + dest_list)
+# "All Ports" functionality as requested by Medhat
+origins = ["All Ports"] + sorted(list(df["Origin Port"].unique()))
+destinations = ["All Destinations"] + sorted(list(df["Destination Port"].unique()))
 
-# 4. Filter Logic
+selected_origin = st.sidebar.selectbox("Select Origin Port", origins, index=0)
+selected_dest = st.sidebar.selectbox("Select Destination Port", destinations, index=0)
+
+# Filter Logic Execution
 filtered_df = df.copy()
+
 if selected_origin != "All Ports":
-    filtered_df = filtered_df[filtered_df["Origin"] == selected_origin]
+    filtered_df = filtered_df[filtered_df["Origin Port"] == selected_origin]
+
 if selected_dest != "All Destinations":
-    filtered_df = filtered_df[filtered_df["Destination"] == selected_dest]
+    filtered_df = filtered_df[filtered_df["Destination Port"] == selected_dest]
 
-# 5. Displaying Results
-st.subheader(f"Results for: {selected_origin} ➔ {selected_dest}")
-
-if not filtered_df.empty:
-    st.success(f"Found {len(filtered_df)} verified direct RoRo service options.")
-    
-    # Render interactive table
-    st.dataframe(
-        filtered_df,
-        use_container_width=True,
-        hide_index=True,
-        column_config={
-            "Contact": st.column_config.TextColumn("Local Booking Desk & Contact")
-        }
-    )
-    
-    # Business Action Box
-    st.markdown("### 📋 Next Step for Operations")
-    st.info(
-        "**Note for Booking:** Because this is rolling cargo (Trucks), spot rates rely on total linear length/weight. "
-        "Contact the specific local booking agent displayed above to secure the vessel allocation space."
-    )
+# UI Dynamic Text Headline
+if selected_origin == "All Ports" and selected_dest == "All Destinations":
+    st.subheader("📋 Showing All Available European RoRo Freight Lines")
 else:
-    st.warning("No direct rolling/RoRo line detected for this specific port combination. Try selecting 'All Ports' to find alternative regional hubs.")
+    st.subheader(f"🔍 Displaying Active Lines: {selected_origin} ➔ {selected_dest}")
 
-# 6. Future API Scalability Preview Section
+# Render Interactive Data Table
+if not filtered_df.empty:
+    st.dataframe(filtered_df, use_container_width=True, hide_index=True)
+else:
+    st.warning("⚠️ No direct pure RoRo lines found for this specific port pairing in the registry database. Try resetting filters to 'All Ports'.")
+
+# Quick System Blueprint Note
 st.markdown("---")
-with st.expander("🔌 Tool Expansion Blueprint (Automating via APIs for Medhat)"):
-    st.code("""
-# To scale this to automate every port globally for free or cheap, 
-# we transition from the database array above to a live endpoint feed:
-
-import requests
-
-def fetch_live_schedules(origin_code, destination_code):
-    # Free developer tiers or scraping engines map to this endpoint structure
-    url = f"https://api.maritime-database-provider.com/v1/routes"
-    params = {
-        "origin": origin_code,       # e.g., 'SIKOP' for Koper
-        "destination": destination_code, # e.g., 'JOAQB' for Aqaba
-        "cargo_type": "RoRo"
-    }
-    # response = requests.get(url, params=params)
-    # return response.json()
-    pass
-    """, language="python")
+st.caption("System Operational Status: Online | Database Filter Status: Strict RoRo/PCTC Only ($0 Active API Costs)")
